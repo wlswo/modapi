@@ -52,8 +52,8 @@ const showcases = [
   },
 ];
 
-// 홈에서 함께 하는 일
-const homeExtras = [
+// 서재에서 함께 보는 것
+const libraryExtras = [
   { drawing: 'book', title: '독서 캘린더', text: '다 읽은 날에 책 표지가 찍혀요.' },
 ];
 
@@ -110,7 +110,7 @@ const faqs = [
 
       <div class="stores">
         <a
-          href="https://apps.apple.com/kr/app/%ED%8D%BC%ED%95%84-%EB%82%98%EB%A7%8C%EC%9D%98-%EB%8F%85%EC%84%9C-%EA%B8%B0%EB%A1%9D/id6761537232"
+          href="https://apps.apple.com/kr/app/id6761537232"
           class="button"
           target="_blank"
           rel="noopener noreferrer"
@@ -172,9 +172,9 @@ const faqs = [
             <h3 set:html={s.title} />
             <p>{s.description}</p>
 
-            {s.id === 'home' && (
+            {s.id === 'library' && (
               <ul class="extras">
-                {homeExtras.map((e) => (
+                {libraryExtras.map((e) => (
                   <li>
                     <img src={`${base}/drawings/${e.drawing}.webp`} alt="" width="52" height="52" loading="lazy" decoding="async" />
                     <div>
