@@ -4,39 +4,38 @@ import Layout from '../layouts/Layout.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<Layout title="페이지를 찾을 수 없어요 | 퍼필" description="요청한 페이지를 찾을 수 없어요. 퍼필 독서 기록 앱 홈으로 이동해 주세요.">
+<Layout title="페이지를 찾을 수 없어요 | 모다피" description="요청한 페이지를 찾을 수 없어요. 모다피 독서 기록 앱 홈으로 이동해 주세요.">
   <meta slot="head" name="robots" content="noindex" />
   <section class="not-found">
-    <img src={`${base}/characters/ghost.webp`} alt="" width="120" height="120" aria-hidden="true" />
+    <img src={`${base}/characters/ghost.webp`} alt="" width="140" height="140" />
     <h1>페이지를 찾을 수 없어요</h1>
     <p>주소가 바뀌었거나 없는 페이지예요.</p>
-    <a href={`${base}/`} class="home-link">퍼필 홈으로</a>
+    <a href={`${base}/`} class="button">모다피 홈으로</a>
   </section>
 </Layout>
 
 <style>
   .not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
-    padding: 60px 0;
+    padding: 72px 0 24px;
   }
   .not-found img {
-    margin: 0 auto 20px;
-    display: block;
+    border: 1.8px solid var(--ink);
+    border-radius: 50%;
+  }
+  .not-found h1 {
+    margin-top: 28px;
+    font-size: 32px;
   }
   .not-found p {
-    color: var(--gray-600);
+    margin-top: 6px;
+    font-size: 19px;
+    color: var(--ink-soft);
   }
-  .home-link {
-    display: inline-block;
-    margin-top: 16px;
-    padding: 12px 24px;
-    border-radius: 999px;
-    background: var(--brand-500);
-    color: #fff;
-    font-weight: 700;
-  }
-  .home-link:hover {
-    color: #fff;
-    background: var(--brand-600);
+  .not-found .button {
+    margin-top: 32px;
   }
 </style>

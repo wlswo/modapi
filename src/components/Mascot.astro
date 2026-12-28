@@ -1,0 +1,17 @@
+---
+// 책갈피 캐릭터 — 앱 src/ui/Mascot.tsx 와 같은 그림. size 는 폭(px), 높이는 1.6배, outline 은 테두리 굵기(px).
+interface Props {
+  size: number;
+  outline?: number;
+}
+const { size, outline = 1.8 } = Astro.props;
+const line = +(outline * (72 / size)).toFixed(2);
+const BODY =
+  'M20 9 C40 4 62 5 80 9 C84 40 83 78 82 111 C70 103 60 96 51 88 C41 97 31 105 19 112 C16 78 17 42 20 9 Z';
+---
+
+<svg class="mascot" width={size} height={size * 1.6} viewBox="14 2 72 115" fill="none" stroke="#141210" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d={BODY} fill="#FF7A3C" stroke-width={line} />
+  <path class="eyes" d="M36 40 L36.2 41.5 M62 37.5 L62.2 39" stroke-width={Math.max(line, 8)} />
+  <path d="M47 55 C50 61 59 61 63 53" stroke-width={Math.max(line, 4)} />
+</svg>

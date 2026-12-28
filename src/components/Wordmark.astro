@@ -1,0 +1,17 @@
+---
+// 손으로 쓴 앱 이름 — 앱 src/ui/Mascot.tsx 의 Wordmark 와 같은 획. 이름은 쓰는 쪽에서 글자로 함께 넣는다.
+interface Props {
+  height: number;
+  weight?: number;
+}
+const { height, weight = 3.4 } = Astro.props;
+const LETTERS = [
+  'M12 9 L46 8 L45 32 L13 33 Z M29 40 L29 54 M3 56 L56 54',
+  'M105 10 L75 11 L76 47 L109 44 M121 4 L122 61 M122 31 L136 30',
+  'M148 14 L186 13 M158 14 L159 45 M175 14 L174 44 M146 47 L189 45 M202 4 L203 61',
+];
+---
+
+<svg class="wordmark" width={Math.round((height * 208) / 66)} height={height} viewBox="0 0 208 66" fill="none" stroke="#141210" stroke-width={+((weight * 66) / height).toFixed(2)} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {LETTERS.map((d) => <path d={d} />)}
+</svg>

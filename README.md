@@ -1,6 +1,7 @@
 # perfil-page
 
-퍼필(PerFil) 공식 사이트 — 랜딩 페이지 + 법적 고지(이용약관, 개인정보 처리방침).
+모다피 공식 사이트 — 랜딩 페이지 + 법적 고지(이용약관, 개인정보 처리방침).
+앱 이름은 2026년 12월에 퍼필에서 모다피로 바뀌었고, 사이트 주소(`/perfil`)와 레포 이름은 그대로 쓴다.
 
 [Astro](https://astro.build) + [GitHub Pages](https://pages.github.com).
 
@@ -54,6 +55,15 @@ base: '/',
 - 공통 레이아웃 / 스타일: `src/layouts/Layout.astro`
 
 마크다운 파일을 수정해서 push 하면 자동 배포됩니다.
+
+## 디자인과 그림
+
+앱(perfil-front)의 손그림 디자인을 따른다: 연회색 종이, 먹색 얇은 선, 납작한 색. 그림자와 유리 효과는 쓰지 않는다.
+
+- `public/characters/<char_key>.png` 는 서버의 글 공유 페이지(wlswo.cloud/p/…)가 이웃 프로필 사진으로 직접 불러 쓰므로 지우거나 이름을 바꾸지 말 것 (`.webp` 는 이 사이트 전용)
+- 앱 화면: `public/screens/` 에 webp 792x1631 과 png 1170x2408. 어떤 화면을 쓰는지는 `src/pages/index.astro` 의 `showcases`, 구조화 데이터는 `Layout.astro` 의 `screenshot`
+- 캐릭터와 손글씨 로고: `src/components/Mascot.astro`, `Wordmark.astro` (앱 `src/ui/Mascot.tsx` 와 같은 경로)
+- 글꼴: `public/fonts/` 는 KS X 1001 한글과 라틴, 기호만 남긴 파일이라 드문 글자는 기본 글꼴로 보인다
 
 ## 향후 추가 가능
 
