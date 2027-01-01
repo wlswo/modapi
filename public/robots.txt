@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wlswo.me/modapi/sitemap-index.xml
+Sitemap: https://wlswo.cloud/modapi/sitemap-index.xml

@@ -24,7 +24,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // 절대 URL (canonical / OG / Twitter / JSON-LD)
 // GitHub Pages 는 끝 슬래시 없는 주소를 /…/ 로 301 시키므로 canonical 도 슬래시로 맞춘다
 // (메인은 pathname 이 '/modapi' 로 들어와 리다이렉트되는 주소를 canonical 로 내던 문제).
-const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).toString();
+// 약관과 처리방침은 스토어와 앱에 적힌 wlswo.me 주소가 원본이다.
+const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), isDocument ? 'https://wlswo.me' : Astro.site).toString();
 const ogImage = new URL(`${base}/${(fm.image ?? 'og/modapi-og-v3.png').replace(/^\//, '')}`, Astro.site).toString();
 
 // 예전 이름으로 찾는 사람도 이어지게 검색용 데이터에만 남긴다.
@@ -144,6 +145,7 @@ const jsonLd = {
           <a href={`${base}/`}>홈</a>
           <a href={`${base}/terms`}>이용약관</a>
           <a href={`${base}/privacy`}>개인정보 처리방침</a>
+          <a href="https://wlswo.cloud/tools/reading-time/">책 읽는 시간 계산기</a>
         </nav>
         <p class="copyright">© 2026 모다피. All rights reserved.</p>
       </div>

@@ -5,6 +5,8 @@
 
 [Astro](https://astro.build) + [GitHub Pages](https://pages.github.com).
 
+소개 페이지의 원본은 https://wlswo.cloud/modapi/ 다. main에 push하면 GitHub Pages(https://wlswo.me/modapi/)에는 자동으로 올라가고, wlswo.cloud에는 marketing/tools-site에서 `deploy/apps.sh modapi`를 돌려야 반영된다. 약관과 처리방침은 스토어와 앱에 적힌 wlswo.me 주소가 원본이다.
+
 ## 페이지 구조
 
 ```
