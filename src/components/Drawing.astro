@@ -1,0 +1,22 @@
+---
+// 먹선으로 그린 물건 — 면은 뼈색 하나, 선은 세 장면이 번갈아 나와 살짝 움직인다(움직임 줄이기 설정이면 멈춤).
+// 파일은 public/drawings/*.svg, 긴 쪽이 400.
+interface Props {
+  name: keyof typeof SIZES;
+}
+const SIZES = {
+  pencil: [378, 400],
+  books: [400, 354],
+  glasses: [400, 222],
+  key: [318, 400],
+  plane: [400, 325],
+  openbook: [400, 277],
+  mug: [368, 400],
+  magnifier: [377, 400],
+} as const;
+const { name } = Astro.props;
+const [width, height] = SIZES[name];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<img class={`drawing drawing-${name}`} src={`${base}/drawings/${name}.svg`} alt="" width={width} height={height} decoding="async" />

@@ -2,6 +2,7 @@
 import Mascot from '../components/Mascot.astro';
 import Rule from '../components/Rule.astro';
 import Wordmark from '../components/Wordmark.astro';
+import { APP_STORE_URL, PLAY_STORE_URL } from '../links';
 
 interface Props {
   title?: string;
@@ -24,11 +25,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // GitHub Pages 는 끝 슬래시 없는 주소를 /…/ 로 301 시키므로 canonical 도 슬래시로 맞춘다
 // (메인은 pathname 이 '/modapi' 로 들어와 리다이렉트되는 주소를 canonical 로 내던 문제).
 const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).toString();
-const ogImage = new URL(`${base}/${(fm.image ?? 'og/modapi-og-v2.png').replace(/^\//, '')}`, Astro.site).toString();
-
-// 스토어 링크 — 랜딩 CTA 와 동일.
-const APP_STORE_URL = 'https://apps.apple.com/kr/app/id6761537232';
-const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.wlswo.perfil';
+const ogImage = new URL(`${base}/${(fm.image ?? 'og/modapi-og-v3.png').replace(/^\//, '')}`, Astro.site).toString();
 
 // 예전 이름으로 찾는 사람도 이어지게 검색용 데이터에만 남긴다.
 const FORMER_NAMES = ['퍼필', 'perfil'];
@@ -98,7 +95,7 @@ const jsonLd = {
       content="독서 기록 앱, 독서 기록, 책 기록 앱, 독서 관리, 독서 통계, 완독, 독서 다이어리, 독서 트래커, 독후감 앱, 모다피, 퍼필, perfil"
     />
     <link rel="canonical" href={canonicalURL} />
-    <meta name="theme-color" content="#DDDDD9" />
+    <meta name="theme-color" content="#F3F2EE" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -109,12 +106,12 @@ const jsonLd = {
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:alt" content="모다피, 일상 속 우리들의 잠깐의 휴식. 웃고 있는 주황색 책갈피 캐릭터" />
+    <meta property="og:image:alt" content="모다피, 일상 속 우리들의 잠깐의 휴식. 펼친 책에 꽂힌 주황색 책갈피 캐릭터" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content="모다피, 일상 속 우리들의 잠깐의 휴식. 웃고 있는 주황색 책갈피 캐릭터" />
+    <meta name="twitter:image:alt" content="모다피, 일상 속 우리들의 잠깐의 휴식. 펼친 책에 꽂힌 주황색 책갈피 캐릭터" />
     <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
     <link rel="apple-touch-icon" href={`${base}/icon.png`} />
     <link rel="preload" href={`${base}/fonts/HakgyoansimGeurimilgi.woff2`} as="font" type="font/woff2" crossorigin />
@@ -153,7 +150,7 @@ const jsonLd = {
     </footer>
 
     <style is:global>
-      /* 손그림 디자인 — 연회색 종이, 먹색 얇은 선, 납작한 색. 값은 앱 src/styles/tokens.ts 와 같다. */
+      /* 손그림 디자인 — 밝은 종이, 먹색 선, 뼈색 그림. 색은 주황 모다피에만 쓴다. 바탕은 앱 화면(연회색)이 떠 보이도록 앱보다 밝다. */
 
       /*! 학교안심 그림일기 (Hakgyoansim Geurimilgi), Copyright KERIS, 제작 헤움디자인, SIL Open Font License 1.1 */
       @font-face {
@@ -179,9 +176,8 @@ const jsonLd = {
         --ink: #141210;
         --ink-soft: #5c5c56;
         --card: #fcfcfa;
-        --line: #b9b9b3;
-        --marker: #ffc38f; /* 형광펜 */
-        /* 손글씨는 굵기가 하나뿐이라 크기와 형광펜으로만 강조한다. */
+        --line: #cfcec7;
+        /* 손글씨는 굵기가 하나뿐이라 크기로만 강조한다. */
         --hand: 'Hakgyoansim Geurimilgi', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
         /* 여러 줄을 읽는 글(약관, 개인정보 처리방침) 전용 */
         --reading: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
@@ -196,7 +192,7 @@ const jsonLd = {
       }
 
       html {
-        background: #e7e7e3;
+        background: #f6f5f1;
         -webkit-text-size-adjust: 100%;
         text-size-adjust: 100%;
       }
@@ -215,7 +211,7 @@ const jsonLd = {
         -moz-osx-font-smoothing: grayscale;
       }
 
-      /* 종이 — 앱 ui/Paper 와 같은 바탕과 알갱이. 화면에 붙여 두고 글만 지나간다. */
+      /* 종이 — 앱 ui/Paper 와 같은 알갱이. 화면에 붙여 두고 글만 지나간다. */
       body::before {
         content: '';
         position: fixed;
@@ -225,7 +221,7 @@ const jsonLd = {
         pointer-events: none;
         background:
           url('/paper/grain.webp') 0 0 / 256px,
-          linear-gradient(192deg, #ddddd9, #efefec);
+          linear-gradient(192deg, #f3f2ee, #f9f8f5);
       }
 
       h1,
