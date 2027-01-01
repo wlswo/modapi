@@ -22,9 +22,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 // 절대 URL (canonical / OG / Twitter / JSON-LD)
 // GitHub Pages 는 끝 슬래시 없는 주소를 /…/ 로 301 시키므로 canonical 도 슬래시로 맞춘다
-// (메인은 pathname 이 '/perfil' 로 들어와 리다이렉트되는 주소를 canonical 로 내던 문제).
+// (메인은 pathname 이 '/modapi' 로 들어와 리다이렉트되는 주소를 canonical 로 내던 문제).
 const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).toString();
-const ogImage = new URL(`${base}/${(fm.image ?? 'og/perfil-og-v2.png').replace(/^\//, '')}`, Astro.site).toString();
+const ogImage = new URL(`${base}/${(fm.image ?? 'og/modapi-og-v2.png').replace(/^\//, '')}`, Astro.site).toString();
 
 // 스토어 링크 — 랜딩 CTA 와 동일.
 const APP_STORE_URL = 'https://apps.apple.com/kr/app/id6761537232';

@@ -9,7 +9,7 @@ import sitemap from '@astrojs/sitemap';
 //  - base: '/' (커스텀 도메인은 항상 루트)
 export default defineConfig({
   site: 'https://wlswo.me',
-  base: '/perfil',
+  base: '/modapi',
   trailingSlash: 'ignore',
   // lastmod = 빌드(배포) 시각. push 때마다 갱신돼 크롤러에 변경 신호를 준다.
   integrations: [sitemap({ lastmod: new Date() })],
